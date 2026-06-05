@@ -1,0 +1,48 @@
+# SCORE systemd Bridge - Production Configuration
+# This configuration uses REAL systemd D-Bus integration
+
+[daemon]
+# Evaluation cycle in milliseconds
+evaluation_cycle_ms = 50
+
+# Logging level
+log_level = "info"
+
+# IMPORTANT: Set to false for production to use real D-Bus
+enable_stub_mode = false
+
+# Example: Web application
+[[applications]]
+identifier = "webapp"
+systemd_unit = "webapp.service"
+recovery_action = "restart"
+
+[[applications.supervision_rules]]
+rule_type = "deadline"
+min_ms = 50
+max_ms = 200
+failed_cycles_tolerance = 3
+
+# Example: Database service with isolate recovery
+[[applications]]
+identifier = "database"
+systemd_unit = "database.service"
+recovery_action = { isolate = { target = "rescue.target" } }
+
+[[applications.supervision_rules]]
+rule_type = "deadline"
+min_ms = 100
+max_ms = 500
+failed_cycles_tolerance = 5
+
+# Example: Critical service
+[[applications]]
+identifier = "critical_service"
+systemd_unit = "critical-service.service"
+recovery_action = "restart"
+
+[[applications.supervision_rules]]
+rule_type = "deadline"
+min_ms = 10
+max_ms = 50
+failed_cycles_tolerance = 1

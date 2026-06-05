@@ -1,0 +1,42 @@
+# SCORE systemd Bridge Configuration Example
+
+[daemon]
+# Evaluation cycle in milliseconds (how often to check health status)
+evaluation_cycle_ms = 50
+
+# Logging level: trace, debug, info, warn, error
+log_level = "info"
+
+# Enable stub mode for testing without systemd D-Bus
+enable_stub_mode = true
+
+# Example application configuration
+[[applications]]
+# Unique identifier (must match IDENTIFIER env var in application)
+identifier = "cpp_supervised_app"
+
+# systemd unit name to manage
+systemd_unit = "cpp-supervised-app.service"
+
+# Recovery action: "restart", or { isolate = { target = "rescue.target" } }
+recovery_action = "restart"
+
+# Supervision rules for this application
+[[applications.supervision_rules]]
+rule_type = "deadline"
+min_ms = 50
+max_ms = 150
+# Number of consecutive violations before triggering recovery
+failed_cycles_tolerance = 2
+
+# Example: Multiple applications
+# [[applications]]
+# identifier = "rust_supervised_app"
+# systemd_unit = "rust-supervised-app.service"
+# recovery_action = { isolate = { target = "rescue.target" } }
+#
+# [[applications.supervision_rules]]
+# rule_type = "deadline"
+# min_ms = 100
+# max_ms = 200
+# failed_cycles_tolerance = 1

@@ -1,0 +1,28 @@
+[Unit]
+Description=SCORE Supervised Application Example
+Documentation=https://github.com/eclipse-score/score_lifecycle
+After=score-systemd-bridge.service
+Requires=score-systemd-bridge.service
+
+[Service]
+Type=notify
+ExecStart=/opt/myapp/supervised_app
+
+# REQUIRED: Set IDENTIFIER to match bridge configuration
+Environment="IDENTIFIER=webapp"
+
+# Health monitoring library needs shared memory access
+PrivateTmp=no
+
+# The bridge manages restarts, so don't auto-restart
+Restart=no
+
+# Notify systemd when ready
+NotifyAccess=main
+
+# User
+User=myapp
+Group=myapp
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[package]
+name = "score_systemd_bridge"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+tokio = { version = "1.0", features = ["rt-multi-thread", "time", "sync", "macros", "net"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1.0"
+signal-hook = "0.3"
+zbus = { version = "4.0", features = ["tokio"] }
+hyper = { version = "1.0", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"

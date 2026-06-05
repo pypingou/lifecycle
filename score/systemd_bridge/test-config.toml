@@ -1,0 +1,18 @@
+# Test configuration for SCORE systemd bridge prototype
+# This is used for manual testing without systemd
+
+[daemon]
+evaluation_cycle_ms = 50
+log_level = "debug"
+enable_stub_mode = true
+
+[[applications]]
+identifier = "test_app"
+systemd_unit = "test-app.service"
+recovery_action = "restart"
+
+[[applications.supervision_rules]]
+rule_type = "deadline"
+min_ms = 50
+max_ms = 150
+failed_cycles_tolerance = 1

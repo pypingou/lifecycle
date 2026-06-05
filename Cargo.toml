@@ -5,6 +5,7 @@ members = [
     "score/launch_manager/daemon/src/alive_monitor/rust",
     "score/health_monitor/src",
     "examples/rust_supervised_app",
+    "score/systemd_bridge",
 ]
 default-members = ["score/health_monitor/src"]
 
